@@ -1,36 +1,99 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Open Haus
+
+A real estate showing marketplace landing page. Tour homes without signing a buyer-agent contract.
+
+## Tech Stack
+
+- **Next.js 16** (App Router)
+- **TypeScript**
+- **Tailwind CSS v4**
+- **lucide-react** icons
+- Static export for Cloudflare Pages
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├── app/
+│   ├── globals.css        # Tailwind + CSS variables
+│   ├── layout.tsx         # Root layout with SEO metadata
+│   └── page.tsx           # Landing page (assembles all sections)
+└── components/
+    ├── Navbar.tsx          # Fixed top nav with mobile menu
+    ├── Hero.tsx            # Headline + address search
+    ├── AddressSearchMock.tsx # Mock address input form
+    ├── HowItWorks.tsx     # 4-step explainer
+    ├── BenefitCards.tsx    # Buyer + Agent benefit grids
+    ├── MarketplaceExplanation.tsx # Platform positioning
+    ├── LaunchMarket.tsx   # Miami launch markets
+    ├── WaitlistForm.tsx   # Lead capture form (local state)
+    ├── FAQ.tsx            # Accordion FAQ
+    └── Footer.tsx         # Footer with links + disclaimer
+```
 
-## Learn More
+## Build & Deploy to Cloudflare Pages
 
-To learn more about Next.js, take a look at the following resources:
+### Static Export
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The site is configured for static export (`output: "export"` in `next.config.ts`), which produces a fully static site compatible with any static hosting provider including Cloudflare Pages.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Build
 
-## Deploy on Vercel
+```bash
+npm run build
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This outputs to the `out/` directory.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Deploy to Cloudflare Pages
+
+**Option 1: Git integration (recommended)**
+
+1. Push your repo to GitHub or GitLab
+2. Go to [Cloudflare Pages dashboard](https://dash.cloudflare.com/?to=/:account/pages)
+3. Create a new project and connect your repo
+4. Set build settings:
+   - **Build command:** `npm run build`
+   - **Build output directory:** `out`
+   - **Node.js version:** 20 (set via environment variable `NODE_VERSION=20`)
+5. Deploy
+
+**Option 2: Direct upload via Wrangler**
+
+```bash
+# Install Wrangler globally (if not already)
+npm install -g wrangler
+
+# Authenticate
+wrangler login
+
+# Build the site
+npm run build
+
+# Deploy
+npx wrangler pages deploy out --project-name=open-haus
+```
+
+### Preview locally
+
+```bash
+npm run build
+npx wrangler pages dev out
+```
+
+## Scripts
+
+| Script | Description |
+|--------|-------------|
+| `npm run dev` | Start development server |
+| `npm run build` | Build static export to `out/` |
+| `npm run lint` | Run ESLint |
